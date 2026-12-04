@@ -1,0 +1,221 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Inter', 'Noto Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-comic: 'Impact', 'Arial Black', 'Noto Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    --color-ink: #09090b;
+    --color-paper: #faf8f2;
+    --color-panel: #ffffff;
+    --color-tone: #ebe7dc;
+    --color-tone-dark: #d6d0c0;
+    --color-volt: #ffe600;
+    --color-crimson: #ff2e54;
+    --color-cyan-ink: #00e5ff;
+    --color-emerald-ink: #00e676;
+}
+
+@layer base {
+    :root {
+        --accent: #ffe600;
+        --accent-ink: #09090b;
+    }
+
+    [data-accent='amber'] {
+        --accent: #ffe600;
+        --accent-ink: #09090b;
+    }
+
+    [data-accent='cyan'] {
+        --accent: #00e5ff;
+        --accent-ink: #09090b;
+    }
+
+    [data-accent='crimson'] {
+        --accent: #ff2e54;
+        --accent-ink: #ffffff;
+    }
+
+    [data-accent='emerald'] {
+        --accent: #00e676;
+        --accent-ink: #09090b;
+    }
+
+    body {
+        background-color: var(--color-paper);
+        color: var(--color-ink);
+        font-family: var(--font-sans);
+        -webkit-font-smoothing: antialiased;
+    }
+}
+
+@layer utilities {
+    .font-comic {
+        font-family: var(--font-comic);
+        letter-spacing: 0.03em;
+    }
+
+    .bg-halftone {
+        background-image: radial-gradient(rgba(9, 9, 11, 0.14) 1.25px, transparent 1.25px);
+        background-size: 10px 10px;
+    }
+
+    .bg-halftone-dense {
+        background-image: radial-gradient(rgba(9, 9, 11, 0.22) 1.5px, transparent 1.5px);
+        background-size: 6px 6px;
+    }
+
+    .bg-speedlines {
+        background-image: repeating-linear-gradient(
+            -35deg,
+            transparent,
+            transparent 12px,
+            rgba(9, 9, 11, 0.05) 12px,
+            rgba(9, 9, 11, 0.05) 14px
+        );
+    }
+
+    .comic-panel {
+        background-color: #ffffff;
+        border: 3px solid #09090b;
+        box-shadow: 5px 5px 0px #09090b;
+    }
+
+    .comic-panel-sm {
+        background-color: #ffffff;
+        border: 2px solid #09090b;
+        box-shadow: 3px 3px 0px #09090b;
+    }
+
+    .comic-panel-lg {
+        background-color: #ffffff;
+        border: 3px solid #09090b;
+        box-shadow: 8px 8px 0px #09090b;
+    }
+
+    .comic-accent-bg {
+        background-color: var(--accent);
+        color: var(--accent-ink);
+    }
+
+    .comic-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border: 2.5px solid #09090b;
+        box-shadow: 4px 4px 0px #09090b;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+        cursor: pointer;
+    }
+
+    .comic-btn:hover:not(:disabled) {
+        transform: translate(-1px, -1px);
+        box-shadow: 5px 5px 0px #09090b;
+    }
+
+    .comic-btn:active:not(:disabled) {
+        transform: translate(3px, 3px);
+        box-shadow: 1px 1px 0px #09090b;
+    }
+
+    .comic-btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+    }
+
+    .comic-btn-primary {
+        background-color: var(--accent);
+        color: var(--accent-ink);
+    }
+
+    .comic-btn-dark {
+        background-color: #09090b;
+        color: #ffffff;
+    }
+
+    .comic-btn-white {
+        background-color: #ffffff;
+        color: #09090b;
+    }
+
+    .comic-btn-danger {
+        background-color: #ff2e54;
+        color: #ffffff;
+    }
+
+    .comic-input {
+        width: 100%;
+        background-color: #ffffff;
+        border: 2.5px solid #09090b;
+        box-shadow: 3px 3px 0px #09090b;
+        padding: 0.625rem 0.875rem;
+        font-weight: 600;
+        outline: none;
+        transition: box-shadow 0.15s ease, transform 0.15s ease;
+    }
+
+    .comic-input:focus {
+        box-shadow: 4px 4px 0px var(--accent);
+        transform: translate(-1px, -1px);
+    }
+
+    .comic-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        border: 2px solid #09090b;
+        box-shadow: 2px 2px 0px #09090b;
+        font-weight: 800;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 0.15rem 0.5rem;
+    }
+
+    .comic-skew {
+        transform: skewX(-6deg);
+    }
+
+    .comic-unskew {
+        transform: skewX(6deg);
+    }
+
+    .avatar-frame-ink {
+        border: 3px solid #09090b;
+        box-shadow: 3px 3px 0px #09090b;
+    }
+
+    .avatar-frame-volt {
+        border: 3px solid #09090b;
+        box-shadow: 3px 3px 0px #ffe600;
+        outline: 2px solid #09090b;
+    }
+
+    .avatar-frame-halftone {
+        border: 3px dashed #09090b;
+        box-shadow: 4px 4px 0px var(--accent);
+    }
+
+    .avatar-frame-crimson {
+        border: 3px solid #ff2e54;
+        box-shadow: 3px 3px 0px #09090b;
+    }
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+    body {
+        background: #ffffff !important;
+    }
+}
