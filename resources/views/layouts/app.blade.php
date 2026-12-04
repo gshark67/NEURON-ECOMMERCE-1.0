@@ -45,9 +45,9 @@
                         @focus="if (results.length > 0) open = true"
                         placeholder="Cari keyboard, cyberdeck, SKU..."
                         aria-label="Cari produk"
-                        class="comic-input min-w-0 flex-1 rounded-l-md py-2 pr-3 text-sm"
+                        class="comic-input min-w-0 flex-1 h-10 rounded-l-md py-2 pr-3 text-sm"
                     >
-                    <button type="submit" class="comic-btn comic-btn-primary px-4 py-2 rounded-r-md text-xs shrink-0 -ml-[2.5px]">
+                    <button type="submit" class="comic-btn comic-btn-primary h-10 px-4 py-2 rounded-r-md text-xs shrink-0 -ml-[2.5px]">
                         CARI!
                     </button>
                 </form>
@@ -166,9 +166,9 @@
                     @input="search()"
                     placeholder="Cari produk/hardware..."
                     aria-label="Cari produk mobile"
-                    class="comic-input min-w-0 flex-1 rounded-l-md py-1.5 text-sm"
+                    class="comic-input min-w-0 flex-1 h-10 rounded-l-md py-1.5 text-sm"
                 >
-                <button type="submit" class="comic-btn comic-btn-primary px-3 py-1.5 rounded-r-md text-xs -ml-[2.5px]">CARI</button>
+                <button type="submit" class="comic-btn comic-btn-primary h-10 px-3 py-1.5 rounded-r-md text-xs -ml-[2.5px]">CARI</button>
             </form>
             <div x-show="open" x-transition x-cloak class="absolute left-4 right-4 mt-1 comic-panel rounded-md overflow-hidden z-50 max-h-72 overflow-y-auto">
                 <template x-for="item in results" :key="item.id">
