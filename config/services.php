@@ -35,4 +35,11 @@ return [
         ],
     ],
 
+    'groq_ai' => [
+        'backend_url' => env('AI_BACKEND_URL', 'http://127.0.0.1:8001'),
+        'timeout' => (int) env('AI_BACKEND_TIMEOUT', 30),
+        'model' => env('GROQ_MODEL', 'llama-3.3-70b-versatile'),
+        'api_key' => env('GROQ_API_KEY'),
+    ],
+
 ];

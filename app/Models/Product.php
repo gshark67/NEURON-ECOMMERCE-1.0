@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\AiCatalogSyncService;
 use Database\Factories\ProductFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -9,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Storage;
 
@@ -24,6 +26,9 @@ use Illuminate\Support\Facades\Storage;
     'stock',
     'badge',
     'specs',
+    'ai_keywords',
+    'ai_summary',
+    'use_cases',
     'image_path',
     'gallery',
     'is_featured',
@@ -35,6 +40,25 @@ class Product extends Model
 {
     /** @use HasFactory<ProductFactory> */
     use HasFactory, SoftDeletes;
+
+    protected static function booted(): void
+    {
+        static::saved(function (Product $product): void {
+            app(AiCatalogSyncService::class)->syncProduct($product);
+        });
+
+        static::deleted(function (Product $product): void {
+            app(AiCatalogSyncService::class)->removeProduct($product->id);
+        });
+
+        static::restored(function (Product $product): void {
+            app(AiCatalogSyncService::class)->syncProduct($product);
+        });
+
+        static::forceDeleted(function (Product $product): void {
+            app(AiCatalogSyncService::class)->removeProduct($product->id);
+        });
+    }
 
     protected function casts(): array
     {
@@ -54,6 +78,11 @@ class Product extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
+    }
+
+    public function aiCatalog(): HasOne
+    {
+        return $this->hasOne(AiProductCatalog::class);
     }
 
     public function reviews(): HasMany

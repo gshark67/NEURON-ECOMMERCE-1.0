@@ -68,6 +68,29 @@
                 </template>
             </div>
         </div>
+
+        {{-- AI Catalog Metadata --}}
+        <div class="comic-panel p-6 rounded-md space-y-4 bg-paper">
+            <div class="border-b-2 border-ink pb-2">
+                <h2 class="font-comic text-xl">METADATA PENCARIAN AI (OPSIONAL)</h2>
+                <p class="text-[11px] font-mono text-neutral-600">Otomatis diindeks dari nama/deskripsi/spek jika dikosongkan. Tambahkan sinonim agar AI Groq lebih akurat.</p>
+            </div>
+
+            <div>
+                <label class="block text-xs font-extrabold uppercase mb-1">Kata Kunci / Sinonim AI</label>
+                <input type="text" name="ai_keywords" value="{{ old('ai_keywords', $product->ai_keywords ?? '') }}" maxlength="500" placeholder="Contoh: sensor suhu, temperature, kelembaban, arduino, iot" class="comic-input rounded text-xs">
+            </div>
+
+            <div>
+                <label class="block text-xs font-extrabold uppercase mb-1">Ringkasan AI (Tampil Sejajar di Chat)</label>
+                <input type="text" name="ai_summary" value="{{ old('ai_summary', $product->ai_summary ?? '') }}" maxlength="500" placeholder="Ringkasan padat 1 kalimat untuk kartu produk di chat AI" class="comic-input rounded text-xs">
+            </div>
+
+            <div>
+                <label class="block text-xs font-extrabold uppercase mb-1">Contoh Kegunaan / Use Case</label>
+                <input type="text" name="use_cases" value="{{ old('use_cases', $product->use_cases ?? '') }}" maxlength="500" placeholder="Contoh: Smart Home, Stasiun Cuaca, Robot Penghindar Rintangan" class="comic-input rounded text-xs">
+            </div>
+        </div>
     </div>
 
     {{-- Pricing, Stock & Compressed Image Upload --}}

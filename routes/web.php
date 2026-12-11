@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\OrderController as AdminOrderController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use App\Http\Controllers\Admin\SettingController as AdminSettingController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
+use App\Http\Controllers\AiChatController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CatalogController;
@@ -22,6 +23,14 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/catalog', [CatalogController::class, 'index'])->name('catalog.index');
 Route::get('/api/products/search', [CatalogController::class, 'liveSearch'])->name('catalog.search');
 Route::get('/product/{product:slug}', [CatalogController::class, 'show'])->name('catalog.show');
+
+// AI Shopping Assistant (Groq + Python Backend)
+Route::get('/ai-chat', [AiChatController::class, 'index'])->name('ai-chat.index');
+Route::get('/ai-chat/history', [AiChatController::class, 'history'])->name('ai-chat.history');
+Route::post('/ai-chat/message', [AiChatController::class, 'sendMessage'])
+    ->middleware('throttle:30,1')
+    ->name('ai-chat.message');
+Route::post('/ai-chat/reset', [AiChatController::class, 'reset'])->name('ai-chat.reset');
 
 // Cart (supports guest session & logged-in user)
 Route::get('/cart', [CartController::class, 'index'])->name('cart.index');

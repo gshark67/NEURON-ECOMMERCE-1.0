@@ -30,6 +30,9 @@
                     <a href="{{ route('catalog.index', ['promo' => 1]) }}" class="comic-btn comic-btn-white px-5 py-3 rounded-md text-sm">
                         LIHAT PROMO!
                     </a>
+                    <a href="{{ route('ai-chat.index') }}" class="comic-btn comic-btn-dark px-5 py-3 rounded-md text-sm">
+                        ⚡ TANYA AI
+                    </a>
                 </div>
             </div>
 
@@ -71,7 +74,7 @@
     <section class="space-y-4">
         <div class="flex items-center justify-between gap-3">
             <div>
-                <span class="comic-badge bg-ink text-white mb-1">CHAPTER 01</span>
+                <span class="comic-badge bg-ink text-white mb-1">KATEGORI</span>
                 <h2 class="font-comic text-2xl sm:text-3xl">KATEGORI PILIHAN</h2>
             </div>
             <a href="{{ route('catalog.index') }}" class="comic-btn comic-btn-white px-4 py-2 rounded text-xs">
@@ -101,7 +104,7 @@
     <section class="space-y-4">
         <div class="flex items-center justify-between gap-3">
             <div>
-                <span class="comic-badge comic-accent-bg mb-1">CHAPTER 02</span>
+                <span class="comic-badge comic-accent-bg mb-1">UNGGULAN</span>
                 <h2 class="font-comic text-2xl sm:text-3xl">PRODUK UNGGULAN</h2>
             </div>
             <a href="{{ route('catalog.index', ['sort' => 'popular']) }}" class="comic-btn comic-btn-dark px-4 py-2 rounded text-xs">
@@ -120,7 +123,7 @@
     <section class="space-y-4">
         <div class="flex items-center justify-between gap-3">
             <div>
-                <span class="comic-badge bg-cyan-ink text-ink mb-1">CHAPTER 03</span>
+                <span class="comic-badge bg-cyan-ink text-ink mb-1">TERBARU</span>
                 <h2 class="font-comic text-2xl sm:text-3xl">RILIS TERBARU</h2>
             </div>
             <a href="{{ route('catalog.index', ['sort' => 'newest']) }}" class="comic-btn comic-btn-white px-4 py-2 rounded text-xs">

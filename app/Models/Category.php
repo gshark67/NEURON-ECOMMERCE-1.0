@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\AiCatalogSyncService;
 use Database\Factories\CategoryFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -22,6 +23,15 @@ class Category extends Model
 {
     /** @use HasFactory<CategoryFactory> */
     use HasFactory;
+
+    protected static function booted(): void
+    {
+        static::saved(function (Category $category): void {
+            if ($category->wasChanged(['name', 'slug', 'is_active'])) {
+                app(AiCatalogSyncService::class)->syncCategoryProducts($category);
+            }
+        });
+    }
 
     protected function casts(): array
     {

@@ -431,7 +431,7 @@ class DatabaseSeeder extends Seeder
             ['key' => 'store_name', 'value' => 'NEURON SHOP', 'label' => 'Nama Toko', 'group' => 'general'],
             ['key' => 'store_tagline', 'value' => 'Manga Inked Hardware & Retro Cyberdeck Catalog', 'label' => 'Tagline Toko', 'group' => 'general'],
             ['key' => 'promo_ticker', 'value' => 'PAKAI KODE: NEURON10 (DISKON 10%) • INKVOLT50 (POTONGAN RP 50.000) • GRATIS ONGKIR ORDER > RP 2JT!', 'label' => 'Teks Ticker Promo', 'group' => 'banner'],
-            ['key' => 'hero_title', 'value' => 'INKED TECH & CYBER GEAR', 'label' => 'Judul Hero Banner', 'group' => 'banner'],
+            ['key' => 'hero_title', 'value' => 'Teks Hero Title', 'label' => 'Judul Hero Banner', 'group' => 'banner'],
             ['key' => 'hero_subtitle', 'value' => 'Koleksi hardware mekanikal, cyberdeck retro, devkit silikon, hingga merch edisi manga yang siap tempur.', 'label' => 'Subjudul Hero Banner', 'group' => 'banner'],
             ['key' => 'whatsapp_number', 'value' => '6281299001122', 'label' => 'Nomor WhatsApp CS', 'group' => 'contact'],
             ['key' => 'bank_account_info', 'value' => 'BCA 8820-1122-9900 a.n. NEURON SHOP STUDIO', 'label' => 'Rekening Transfer Bank', 'group' => 'payment'],

@@ -19,7 +19,7 @@
             <h2 class="font-comic text-2xl">BELUM ADA PRODUK DI WISHLIST</h2>
             <p class="text-sm font-medium text-neutral-700">Klik tombol hati (♥) pada kartu produk untuk menyimpannya di sini.</p>
             <a href="{{ route('catalog.index') }}" class="comic-btn comic-btn-primary px-6 py-3 rounded text-xs">
-                CARI GEAR FAVORIT
+                LIHAT KATALOG PRODUK
             </a>
         </div>
     @else

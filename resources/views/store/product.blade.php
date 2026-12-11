@@ -84,7 +84,7 @@
 
                 {{-- Actions --}}
                 <div class="pt-2 flex flex-wrap items-center gap-3">
-                    <form method="POST" action="{{ route('cart.store') }}" class="flex-1 flex flex-wrap items-center gap-3">
+                    <form method="POST" action="{{ route('cart.store') }}" class="flex flex-wrap items-center gap-3">
                         @csrf
                         <input type="hidden" name="product_id" value="{{ $product->id }}">
 
@@ -97,9 +97,15 @@
                         <button
                             type="submit"
                             @disabled($product->stock < 1)
-                            class="flex-1 comic-btn comic-btn-primary px-6 py-3 rounded text-sm"
+                            title="{{ $product->stock > 0 ? 'Tambah ke Keranjang' : 'Stok Habis' }}"
+                            aria-label="{{ $product->stock > 0 ? 'Tambah ke Keranjang' : 'Stok Habis' }}"
+                            class="comic-btn comic-btn-primary px-5 py-2.5 rounded flex items-center justify-center"
                         >
-                            {{ $product->stock > 0 ? '+ MASUK KERANJANG' : 'STOK HABIS' }}
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v4m-2-2h4" />
+                            </svg>
+                            <span class="sr-only">{{ $product->stock > 0 ? 'Tambah ke Keranjang' : 'Stok Habis' }}</span>
                         </button>
                     </form>
 

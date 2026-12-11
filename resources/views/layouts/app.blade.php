@@ -8,7 +8,7 @@
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen flex flex-col bg-paper text-ink pb-20 md:pb-0">
+<body class="min-h-screen flex flex-col bg-paper text-ink pb-24 md:pb-0">
     {{-- Promo Ticker --}}
     @if(!empty($storeSettings['promo_ticker']))
         <div class="bg-ink text-white border-b-3 border-ink py-1.5 px-3 text-center text-xs font-extrabold tracking-wider uppercase no-print">
@@ -93,6 +93,9 @@
                 <a href="{{ route('catalog.index', ['promo' => 1]) }}" class="hidden lg:inline-flex comic-btn comic-btn-white px-3 py-2 rounded-md text-xs">
                     Promo
                 </a>
+                <a href="{{ route('ai-chat.index') }}" class="inline-flex comic-btn {{ request()->routeIs('ai-chat.*') ? 'comic-btn-dark' : 'comic-btn-white' }} px-3 py-2 rounded-md text-xs">
+                    ⚡ AI Chat
+                </a>
 
                 @auth
                     <a href="{{ route('wishlist.index') }}" class="hidden sm:inline-flex comic-btn comic-btn-white px-3 py-2 rounded-md text-xs relative" title="Wishlist">
@@ -107,7 +110,7 @@
                 <a href="{{ route('cart.index') }}" class="comic-btn comic-btn-primary px-3 py-2 rounded-md text-xs relative">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
                     <span class="hidden sm:inline">Keranjang</span>
-                    <span class="px-1.5 py-0.5 text-[10px] bg-ink text-white rounded-full font-mono">{{ $globalCartCount }}</span>
+                    <span class="px-1.5 py-0.5 text-[10px] bg-ink text-white rounded-full font-mono" data-cart-count>{{ $globalCartCount }}</span>
                 </a>
 
                 @auth
@@ -245,6 +248,7 @@
                     <li><a href="{{ route('home') }}" class="hover:text-volt">Beranda Utama</a></li>
                     <li><a href="{{ route('catalog.index') }}" class="hover:text-volt">Semua Produk</a></li>
                     <li><a href="{{ route('catalog.index', ['promo' => 1]) }}" class="hover:text-volt">Promo & Diskon</a></li>
+                    <li><a href="{{ route('ai-chat.index') }}" class="hover:text-volt">NEURON AI Assistant</a></li>
                     <li><a href="{{ route('cart.index') }}" class="hover:text-volt">Keranjang Belanja</a></li>
                 </ul>
             </div>
@@ -278,23 +282,51 @@
         </div>
     </footer>
 
-    {{-- Mobile Bottom Navigation --}}
-    <nav class="fixed bottom-0 inset-x-0 z-40 bg-panel border-t-3 border-ink grid grid-cols-5 md:hidden no-print">
-        <a href="{{ route('home') }}" class="flex flex-col items-center justify-center py-2 text-[10px] font-extrabold {{ request()->routeIs('home') ? 'comic-accent-bg' : 'text-ink' }}">
-            <span>BERANDA</span>
-        </a>
-        <a href="{{ route('catalog.index') }}" class="flex flex-col items-center justify-center py-2 text-[10px] font-extrabold border-l-2 border-ink {{ request()->routeIs('catalog.*') ? 'comic-accent-bg' : 'text-ink' }}">
-            <span>KATALOG</span>
-        </a>
-        <a href="{{ route('cart.index') }}" class="flex flex-col items-center justify-center py-2 text-[10px] font-extrabold border-l-2 border-ink relative {{ request()->routeIs('cart.*') ? 'comic-accent-bg' : 'text-ink' }}">
-            <span>KERANJANG ({{ $globalCartCount }})</span>
-        </a>
-        <a href="{{ auth()->check() ? route('orders.index') : route('login') }}" class="flex flex-col items-center justify-center py-2 text-[10px] font-extrabold border-l-2 border-ink {{ request()->routeIs('orders.*') ? 'comic-accent-bg' : 'text-ink' }}">
-            <span>PESANAN</span>
-        </a>
-        <a href="{{ auth()->check() ? route('account.edit') : route('login') }}" class="flex flex-col items-center justify-center py-2 text-[10px] font-extrabold border-l-2 border-ink {{ request()->routeIs('account.*') ? 'comic-accent-bg' : 'text-ink' }}">
-            <span>AKUN</span>
-        </a>
-    </nav>
+    {{-- Mobile Floating Rounded Bottom Navigation --}}
+    <div class="fixed bottom-3 inset-x-3 z-40 md:hidden no-print pointer-events-none">
+        <nav aria-label="Navigasi Mobile" class="pointer-events-auto max-w-md mx-auto bg-panel/95 backdrop-blur-sm border-3 border-ink shadow-[5px_5px_0px_#09090b] rounded-2xl grid grid-cols-5 p-1.5 gap-1">
+            <a href="{{ route('home') }}" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-xl border-2 transition-colors {{ request()->routeIs('home') ? 'comic-accent-bg border-ink shadow-[2px_2px_0px_#09090b]' : 'border-transparent text-ink hover:bg-tone' }}">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1v-9.5z" />
+                </svg>
+                <span class="text-[9px] font-extrabold uppercase tracking-tight leading-none">Beranda</span>
+            </a>
+
+            <a href="{{ route('catalog.index') }}" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-xl border-2 transition-colors {{ request()->routeIs('catalog.*') ? 'comic-accent-bg border-ink shadow-[2px_2px_0px_#09090b]' : 'border-transparent text-ink hover:bg-tone' }}">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 0h6v6h-6v-6z" />
+                </svg>
+                <span class="text-[9px] font-extrabold uppercase tracking-tight leading-none">Katalog</span>
+            </a>
+
+            <a href="{{ route('cart.index') }}" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-xl border-2 transition-colors relative {{ request()->routeIs('cart.*') ? 'comic-accent-bg border-ink shadow-[2px_2px_0px_#09090b]' : 'border-transparent text-ink hover:bg-tone' }}">
+                <div class="relative">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    <span class="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 flex items-center justify-center rounded-full bg-ink text-white text-[9px] font-mono font-bold border border-white" data-cart-count>{{ $globalCartCount }}</span>
+                </div>
+                <span class="text-[9px] font-extrabold uppercase tracking-tight leading-none">Keranjang</span>
+            </a>
+
+            <a href="{{ auth()->check() ? route('orders.index') : route('login') }}" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-xl border-2 transition-colors {{ request()->routeIs('orders.*') ? 'comic-accent-bg border-ink shadow-[2px_2px_0px_#09090b]' : 'border-transparent text-ink hover:bg-tone' }}">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 7h6m-6 4h4" />
+                </svg>
+                <span class="text-[9px] font-extrabold uppercase tracking-tight leading-none">Pesanan</span>
+            </a>
+
+            <a href="{{ auth()->check() ? route('account.edit') : route('login') }}" class="flex flex-col items-center justify-center gap-0.5 py-1.5 px-1 rounded-xl border-2 transition-colors {{ request()->routeIs('account.*') ? 'comic-accent-bg border-ink shadow-[2px_2px_0px_#09090b]' : 'border-transparent text-ink hover:bg-tone' }}">
+                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+                <span class="text-[9px] font-extrabold uppercase tracking-tight leading-none">Akun</span>
+            </a>
+        </nav>
+    </div>
+
+    @unless(request()->routeIs('ai-chat.*'))
+        <x-ai-chat-widget />
+    @endunless
 </body>
 </html>

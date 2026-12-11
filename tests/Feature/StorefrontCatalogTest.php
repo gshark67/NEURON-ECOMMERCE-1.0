@@ -37,11 +37,17 @@ class StorefrontCatalogTest extends TestCase
         $this->get(route('catalog.index'))
             ->assertOk()
             ->assertSee('Neuron MK-75 Keyboard')
-            ->assertDontSee('Hidden Draft Gear');
+            ->assertDontSee('Hidden Draft Gear')
+            ->assertSee('aria-label="Tambah ke Keranjang"', false)
+            ->assertDontSee('+ BELI')
+            ->assertSee('aria-label="Navigasi Mobile"', false)
+            ->assertSee('rounded-2xl', false);
 
         $this->get(route('catalog.show', $activeProduct))
             ->assertOk()
-            ->assertSee('Neuron MK-75 Keyboard');
+            ->assertSee('Neuron MK-75 Keyboard')
+            ->assertSee('aria-label="Tambah ke Keranjang"', false)
+            ->assertDontSee('+ MASUK KERANJANG');
 
         $this->get(route('catalog.show', $inactiveProduct))
             ->assertNotFound();
